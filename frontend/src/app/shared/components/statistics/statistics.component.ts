@@ -129,9 +129,9 @@ export class StatisticsComponent implements OnInit {
   loading = true;
   
   // Tipos de gráfico
-  treatmentsChartType: ChartType = 'doughnut'; // Gráfico de rosca
-  patientsChartType: ChartType = 'doughnut';
-  sessionsChartType: ChartType = 'doughnut';
+  treatmentsChartType: 'doughnut' = 'doughnut'; // Gráfico de rosca
+  patientsChartType: 'doughnut' = 'doughnut';
+  sessionsChartType: 'doughnut' = 'doughnut';
 
   // Dados dos gráficos
   treatmentsChartData: ChartData<'doughnut'> = {
@@ -150,7 +150,7 @@ export class StatisticsComponent implements OnInit {
   };
 
   // Opções dos gráficos (Donut/Rosca)
-  chartOptions: ChartConfiguration['options'] = {
+  chartOptions: ChartConfiguration<'doughnut'>['options'] = {
     responsive: true,
     maintainAspectRatio: true,
     cutout: '60%', // Cria o efeito donut/rosca
@@ -173,7 +173,7 @@ export class StatisticsComponent implements OnInit {
         titleFont: {
           family: 'Roboto, sans-serif',
           size: 14,
-          weight: '500'
+          weight: 'bold'
         },
         bodyFont: {
           family: 'Roboto, sans-serif',
@@ -194,7 +194,7 @@ export class StatisticsComponent implements OnInit {
         borderRadius: 8 // Bordas arredondadas
       }
     }
-  };
+  } as ChartConfiguration<'doughnut'>['options'];
 
   // Cores para os gráficos (Design System)
   private primaryColor = '#5D3A9B'; // Roxo - categoria principal

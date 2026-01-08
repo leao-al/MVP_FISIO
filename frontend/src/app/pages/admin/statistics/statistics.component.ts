@@ -326,9 +326,9 @@ export class AdminStatisticsComponent implements OnInit {
   trendsData: TrendData[] = [];
   
   // Tipos de gráfico
-  treatmentsChartType: ChartType = 'doughnut'; // Gráfico de rosca
-  patientsChartType: ChartType = 'doughnut';
-  sessionsChartType: ChartType = 'doughnut';
+  treatmentsChartType: 'doughnut' = 'doughnut'; // Gráfico de rosca
+  patientsChartType: 'doughnut' = 'doughnut';
+  sessionsChartType: 'doughnut' = 'doughnut';
   performanceChartType: ChartType = 'bar'; // Gráfico de barras
   trendsChartType: ChartType = 'line'; // Gráfico de linhas
 
@@ -361,7 +361,7 @@ export class AdminStatisticsComponent implements OnInit {
   };
 
   // Opções dos gráficos (Donut/Rosca)
-  chartOptions: ChartConfiguration['options'] = {
+  chartOptions: ChartConfiguration<'doughnut'>['options'] = {
     responsive: true,
     maintainAspectRatio: true,
     cutout: '60%', // Cria o efeito donut/rosca
@@ -375,7 +375,7 @@ export class AdminStatisticsComponent implements OnInit {
         titleFont: {
           family: 'Roboto, sans-serif',
           size: 14,
-          weight: '500'
+          weight: 'bold'
         },
         bodyFont: {
           family: 'Roboto, sans-serif',
@@ -396,7 +396,7 @@ export class AdminStatisticsComponent implements OnInit {
         borderRadius: 8 // Bordas arredondadas
       }
     }
-  };
+  } as ChartConfiguration<'doughnut'>['options'];
 
   // Opções para gráfico de barras
   barChartOptions: ChartConfiguration['options'] = {
@@ -419,7 +419,7 @@ export class AdminStatisticsComponent implements OnInit {
         titleFont: {
           family: 'Roboto, sans-serif',
           size: 14,
-          weight: '500'
+          weight: 'bold'
         },
         bodyFont: {
           family: 'Roboto, sans-serif',
@@ -430,8 +430,10 @@ export class AdminStatisticsComponent implements OnInit {
     scales: {
       x: {
         grid: {
-          color: '#E0E0E0',
-          drawBorder: false
+          color: '#E0E0E0'
+        },
+        border: {
+          display: false
         },
         ticks: {
           font: {
@@ -441,8 +443,10 @@ export class AdminStatisticsComponent implements OnInit {
       },
       y: {
         grid: {
-          color: '#E0E0E0',
-          drawBorder: false
+          color: '#E0E0E0'
+        },
+        border: {
+          display: false
         },
         ticks: {
           font: {
@@ -474,7 +478,7 @@ export class AdminStatisticsComponent implements OnInit {
         titleFont: {
           family: 'Roboto, sans-serif',
           size: 14,
-          weight: '500'
+          weight: 'bold'
         },
         bodyFont: {
           family: 'Roboto, sans-serif',
@@ -485,8 +489,10 @@ export class AdminStatisticsComponent implements OnInit {
     scales: {
       x: {
         grid: {
-          color: '#E0E0E0',
-          drawBorder: false
+          color: '#E0E0E0'
+        },
+        border: {
+          display: false
         },
         ticks: {
           font: {
@@ -496,8 +502,10 @@ export class AdminStatisticsComponent implements OnInit {
       },
       y: {
         grid: {
-          color: '#E0E0E0',
-          drawBorder: false
+          color: '#E0E0E0'
+        },
+        border: {
+          display: false
         },
         ticks: {
           font: {
