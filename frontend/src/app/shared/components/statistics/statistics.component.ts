@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { BaseChartDirective } from 'ng2-charts';
+import { NgChartsModule } from 'ng2-charts';
 import { ChartConfiguration, ChartData, ChartType, TooltipItem } from 'chart.js';
 import { MockDataService, ChartData as MockChartData } from '../../../core/services/mock-data.service';
 
@@ -13,7 +13,7 @@ import { MockDataService, ChartData as MockChartData } from '../../../core/servi
     CommonModule,
     MatCardModule,
     MatProgressSpinnerModule,
-    BaseChartDirective
+    NgChartsModule
   ],
   template: `
     <section class="statistics section">
@@ -94,8 +94,9 @@ import { MockDataService, ChartData as MockChartData } from '../../../core/servi
 
     .chart-card mat-card-title {
       font-size: 1.2rem;
-      color: #2e7d32;
+      color: #5D3A9B;
       margin-bottom: 20px;
+      font-family: 'Roboto', sans-serif;
     }
 
     .chart-card canvas {
@@ -128,61 +129,77 @@ export class StatisticsComponent implements OnInit {
   loading = true;
   
   // Tipos de gráfico
-  treatmentsChartType: ChartType = 'pie';
-  patientsChartType: ChartType = 'pie';
-  sessionsChartType: ChartType = 'pie';
+  treatmentsChartType: ChartType = 'doughnut'; // Gráfico de rosca
+  patientsChartType: ChartType = 'doughnut';
+  sessionsChartType: ChartType = 'doughnut';
 
   // Dados dos gráficos
-  treatmentsChartData: ChartData<'pie'> = {
+  treatmentsChartData: ChartData<'doughnut'> = {
     labels: [],
     datasets: []
   };
 
-  patientsChartData: ChartData<'pie'> = {
+  patientsChartData: ChartData<'doughnut'> = {
     labels: [],
     datasets: []
   };
 
-  sessionsChartData: ChartData<'pie'> = {
+  sessionsChartData: ChartData<'doughnut'> = {
     labels: [],
     datasets: []
   };
 
-  // Opções dos gráficos
+  // Opções dos gráficos (Donut/Rosca)
   chartOptions: ChartConfiguration['options'] = {
     responsive: true,
     maintainAspectRatio: true,
+    cutout: '60%', // Cria o efeito donut/rosca
     plugins: {
       legend: {
         position: 'bottom',
         labels: {
           padding: 15,
           font: {
+            family: 'Roboto, sans-serif',
             size: 12
-          }
+          },
+          usePointStyle: true,
+          pointStyle: 'circle'
         }
       },
       tooltip: {
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        padding: 12,
+        titleFont: {
+          family: 'Roboto, sans-serif',
+          size: 14,
+          weight: '500'
+        },
+        bodyFont: {
+          family: 'Roboto, sans-serif',
+          size: 13
+        },
         callbacks: {
-          label: (context: TooltipItem<'pie'>) => {
+          label: (context: TooltipItem<'doughnut'>) => {
             const label = context.label || '';
             const value = context.parsed || 0;
             return `${label}: ${value}%`;
           }
         }
       }
+    },
+    elements: {
+      arc: {
+        borderWidth: 0,
+        borderRadius: 8 // Bordas arredondadas
+      }
     }
   };
 
-  // Cores para os gráficos
-  private colors = [
-    '#4caf50',
-    '#388e3c',
-    '#2e7d32',
-    '#1b5e20',
-    '#81c784',
-    '#a5d6a7'
-  ];
+  // Cores para os gráficos (Design System)
+  private primaryColor = '#5D3A9B'; // Roxo - categoria principal
+  private secondaryColor = '#00BFA6'; // Turquesa - segunda categoria
+  private neutralColor = '#E0E0E0'; // Cinza - outros
 
   constructor(private mockDataService: MockDataService) {}
 
@@ -194,9 +211,9 @@ export class StatisticsComponent implements OnInit {
     this.loading = true;
     this.mockDataService.getMockData().subscribe({
       next: (data) => {
-        this.treatmentsChartData = this.mapToChartData(data.treatmentsDistribution, this.colors.slice(0, 4));
-        this.patientsChartData = this.mapToChartData(data.patientsByCategory, this.colors.slice(0, 3));
-        this.sessionsChartData = this.mapToChartData(data.sessionsCompleted, this.colors.slice(0, 3));
+        this.treatmentsChartData = this.mapToChartData(data.treatmentsDistribution, []);
+        this.patientsChartData = this.mapToChartData(data.patientsByCategory, []);
+        this.sessionsChartData = this.mapToChartData(data.sessionsCompleted, []);
         this.loading = false;
       },
       error: (error) => {
@@ -206,15 +223,27 @@ export class StatisticsComponent implements OnInit {
     });
   }
 
-  private mapToChartData(data: MockChartData[], colors: string[]): ChartData<'pie'> {
+  private mapToChartData(data: MockChartData[], colors: string[]): ChartData<'doughnut'> {
+    // Ordena dados por valor (maior primeiro) para aplicar cores corretas
+    const sortedData = [...data].sort((a, b) => b.value - a.value);
+    
+    // Aplica cores: Roxo para maior, Turquesa para segundo, Cinza para outros
+    const chartColors = sortedData.map((item, index) => {
+      if (index === 0) return this.primaryColor; // Roxo para maior
+      if (index === 1) return this.secondaryColor; // Turquesa para segundo
+      return this.neutralColor; // Cinza para outros
+    });
+
     return {
-      labels: data.map(item => item.name),
+      labels: sortedData.map(item => item.name),
       datasets: [{
-        data: data.map(item => item.value),
-        backgroundColor: colors,
-        borderColor: '#fff',
-        borderWidth: 2,
-        hoverBackgroundColor: colors.map(c => this.lightenColor(c, 0.1))
+        data: sortedData.map(item => item.value),
+        backgroundColor: chartColors,
+        borderColor: 'transparent',
+        borderWidth: 0,
+        hoverBackgroundColor: chartColors.map(c => this.lightenColor(c, 0.15)),
+        hoverBorderWidth: 2,
+        hoverBorderColor: '#fff'
       }]
     };
   }

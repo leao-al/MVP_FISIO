@@ -7,10 +7,24 @@ export interface ChartData {
   value: number;
 }
 
+export interface PerformanceData {
+  month: string;
+  current: number;
+  target: number;
+}
+
+export interface TrendData {
+  month: string;
+  primary: number;
+  secondary: number;
+}
+
 export interface MockDataResponse {
   treatmentsDistribution: ChartData[];
   patientsByCategory: ChartData[];
   sessionsCompleted: ChartData[];
+  performanceComparison?: PerformanceData[];
+  trends?: TrendData[];
 }
 
 @Injectable({

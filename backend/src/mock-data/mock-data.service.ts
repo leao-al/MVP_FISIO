@@ -5,10 +5,24 @@ export interface ChartData {
   value: number;
 }
 
+export interface PerformanceData {
+  month: string;
+  current: number;
+  target: number;
+}
+
+export interface TrendData {
+  month: string;
+  primary: number;
+  secondary: number;
+}
+
 export interface MockDataResponse {
   treatmentsDistribution: ChartData[];
   patientsByCategory: ChartData[];
   sessionsCompleted: ChartData[];
+  performanceComparison?: PerformanceData[];
+  trends?: TrendData[];
 }
 
 @Injectable()
@@ -30,6 +44,22 @@ export class MockDataService {
         { name: 'Concluídas', value: 70 },
         { name: 'Em Andamento', value: 20 },
         { name: 'Canceladas', value: 10 }
+      ],
+      performanceComparison: [
+        { month: 'Jan', current: 85, target: 80 },
+        { month: 'Fev', current: 92, target: 85 },
+        { month: 'Mar', current: 78, target: 90 },
+        { month: 'Abr', current: 95, target: 88 },
+        { month: 'Mai', current: 88, target: 90 },
+        { month: 'Jun', current: 93, target: 92 }
+      ],
+      trends: [
+        { month: 'Jan', primary: 120, secondary: 100 },
+        { month: 'Fev', primary: 135, secondary: 110 },
+        { month: 'Mar', primary: 128, secondary: 115 },
+        { month: 'Abr', primary: 145, secondary: 120 },
+        { month: 'Mai', primary: 138, secondary: 125 },
+        { month: 'Jun', primary: 150, secondary: 130 }
       ]
     };
   }
