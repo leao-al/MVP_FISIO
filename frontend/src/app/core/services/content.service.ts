@@ -5,9 +5,18 @@ export interface HeroContent {
   title: string;
   subtitle: string;
   buttonText: string;
+  phone: string;
+  address: string;
+}
+
+export interface QuemSomosFeature {
+  icon: string;
+  title: string;
+  description: string;
 }
 
 export interface QuemSomosContent {
+  features: QuemSomosFeature[];
   paragraphs: string[];
 }
 
@@ -38,6 +47,9 @@ export interface FooterContent {
 export interface ContatoContent {
   text: string;
   whatsappLink: string;
+  phone: string;
+  email: string;
+  address: string;
 }
 
 @Injectable({
@@ -47,19 +59,37 @@ export class ContentService {
   private heroContent = new BehaviorSubject<HeroContent>({
     title: 'Bem-vindo à Clínica Fisio',
     subtitle: 'Cuidamos da sua saúde e bem-estar com tratamentos especializados em fisioterapia. Nossa missão é ajudar você a recuperar sua qualidade de vida.',
-    buttonText: 'Entre em Contato'
+    buttonText: 'Entre em Contato',
+    phone: '(11) 98765-4321',
+    address: 'Rua Saúde, 123 - Centro - SP'
   });
 
   private quemSomosContent = new BehaviorSubject<QuemSomosContent>({
+    features: [
+      {
+        icon: 'add_circle',
+        title: 'Especialização em Fisioterapia',
+        description: 'Equipe qualificada e tratamentos de alta qualidade.'
+      },
+      {
+        icon: 'person_outline',
+        title: 'Cuidado Personalizado',
+        description: 'Tratamentos individualizados para cada paciente.'
+      },
+      {
+        icon: 'bar_chart',
+        title: 'Compromisso com Resultados',
+        description: 'Dedicação para a recuperação e bem-estar.'
+      }
+    ],
     paragraphs: [
-      'A Clínica Fisio é uma clínica especializada em fisioterapia, dedicada a proporcionar tratamentos de alta qualidade para nossos pacientes. Com uma equipe de profissionais qualificados e experientes, oferecemos cuidados personalizados para cada necessidade.',
-      'Nossa missão é ajudar você a recuperar sua saúde, aliviar dores e melhorar sua qualidade de vida através de técnicas modernas e eficazes de fisioterapia.',
-      'Trabalhamos com dedicação e comprometimento para garantir o melhor atendimento e resultados satisfatórios em cada tratamento.'
+      'Nossa missão é ajudar você a recuperar sua saúde, aliviar dores e melhorar sua qualidade de vida com técnicas modernas e eficazes de fisioterapia.',
+      'Trabalhamos com dedicação e compromisso para garantir o melhor atendimento e resultados satisfatórios em cada tratamento.'
     ]
   });
 
   private tratamentos = new BehaviorSubject<Tratamento[]>([
-    { id: 1, icon: 'fitness_center', title: 'Fisioterapia Ortopédica', description: 'Tratamento de lesões musculoesqueléticas, fraturas e pós-operatórios.' },
+    { id: 1, icon: 'build', title: 'Fisioterapia Ortopédica', description: 'Tratamento de lesões musculoesqueléticas, fraturas e pós-operatórios.' },
     { id: 2, icon: 'accessibility_new', title: 'Fisioterapia Neurológica', description: 'Reabilitação para pacientes com condições neurológicas e AVC.' },
     { id: 3, icon: 'airline_seat_flat', title: 'Fisioterapia Respiratória', description: 'Tratamento de doenças respiratórias e melhora da capacidade pulmonar.' },
     { id: 4, icon: 'pregnant_woman', title: 'Fisioterapia Pélvica', description: 'Tratamento especializado para disfunções do assoalho pélvico.' },
@@ -88,7 +118,10 @@ export class ContentService {
 
   private contatoContent = new BehaviorSubject<ContatoContent>({
     text: 'Estamos prontos para ajudar você. Entre em contato conosco através do WhatsApp e agende sua consulta.',
-    whatsappLink: 'https://wa.me/55XXXXXXXXX'
+    whatsappLink: 'https://wa.me/5511987654321',
+    phone: '(11) 98765-4321',
+    email: 'contato@clinicafisio.com.br',
+    address: 'Av. Exemplo, 123, Bairro Exemplar, São Paulo, SP'
   });
 
   // Observables

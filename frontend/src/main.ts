@@ -10,6 +10,11 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(),
     provideRouter([
       { path: '', loadComponent: () => import('./app/pages/home/home.component').then(m => m.HomeComponent) },
+      { path: 'quem-somos', loadComponent: () => import('./app/pages/quem-somos-page/quem-somos-page.component').then(m => m.QuemSomosPageComponent) },
+      { path: 'tratamentos', loadComponent: () => import('./app/pages/tratamentos-page/tratamentos-page.component').then(m => m.TratamentosPageComponent) },
+      { path: 'diferenciais', loadComponent: () => import('./app/pages/diferenciais-page/diferenciais-page.component').then(m => m.DiferenciaisPageComponent) },
+      { path: 'estatisticas', loadComponent: () => import('./app/pages/estatisticas-page/estatisticas-page.component').then(m => m.EstatisticasPageComponent) },
+      { path: 'contato', loadComponent: () => import('./app/pages/contato-page/contato-page.component').then(m => m.ContatoPageComponent) },
       {
         path: 'admin',
         loadComponent: () => import('./app/pages/admin/admin-layout/admin-layout.component').then(m => m.AdminLayoutComponent),

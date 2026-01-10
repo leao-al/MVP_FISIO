@@ -138,7 +138,11 @@ export class AdminQuemSomosComponent implements OnInit {
   onSubmit() {
     if (this.quemSomosForm.valid) {
       const paragraphs = this.paragraphs.value.map((p: any) => p.text);
-      this.contentService.updateQuemSomosContent({ paragraphs });
+      const currentContent = this.contentService.getQuemSomosContent();
+      this.contentService.updateQuemSomosContent({ 
+        features: currentContent.features,
+        paragraphs 
+      });
       alert('Conteúdo atualizado com sucesso!');
     }
   }

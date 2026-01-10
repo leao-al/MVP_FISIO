@@ -10,20 +10,22 @@ import { MatIconModule } from '@angular/material/icon';
   standalone: true,
   imports: [CommonModule, RouterLink, MatToolbarModule, MatButtonModule, MatIconModule],
   template: `
-    <mat-toolbar color="primary" class="header-toolbar">
+    <mat-toolbar class="header-toolbar">
       <div class="container header-content">
-        <div class="logo">
-          <mat-icon>healing</mat-icon>
+        <a routerLink="/" class="logo">
+          <div class="logo-icon">
+            <img src="assets/icons/obstetricia.png" alt="Clínica Fisio Logo" class="logo-image">
+          </div>
           <span class="logo-text">Clínica Fisio</span>
-        </div>
+        </a>
         <nav class="nav-menu" [class.menu-open]="menuOpen">
-          <a href="#home" class="nav-link">Início</a>
-          <a href="#quem-somos" class="nav-link">Quem Somos</a>
-          <a href="#tratamentos" class="nav-link">Tratamentos</a>
-          <a href="#diferenciais" class="nav-link">Diferenciais</a>
-          <a href="#contato" class="nav-link">Contato</a>
-          <a routerLink="/admin" class="nav-link admin-link">
-            <mat-icon>admin_panel_settings</mat-icon>
+          <a routerLink="/" class="nav-link">Início</a>
+          <a routerLink="/quem-somos" class="nav-link">Quem Somos</a>
+          <a routerLink="/tratamentos" class="nav-link">Tratamentos</a>
+          <a routerLink="/diferenciais" class="nav-link">Diferenciais</a>
+          <a routerLink="/contato" class="nav-link">Contato</a>
+          <a routerLink="/admin" class="admin-link">
+            <mat-icon>person</mat-icon>
             Admin
           </a>
         </nav>
@@ -39,6 +41,8 @@ import { MatIconModule } from '@angular/material/icon';
       top: 0;
       z-index: 1000;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      background: white !important;
+      color: #333 !important;
     }
 
     .header-content {
@@ -55,14 +59,29 @@ import { MatIconModule } from '@angular/material/icon';
       gap: 8px;
       font-size: 1.5rem;
       font-weight: 500;
-      color: white;
+      color: #333;
       text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.3s;
     }
 
-    .logo mat-icon {
-      font-size: 32px;
-      width: 32px;
-      height: 32px;
+    .logo:hover {
+      opacity: 0.8;
+    }
+
+    .logo-icon {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-image {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      color: #333;
     }
 
     .nav-menu {
@@ -72,7 +91,7 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     .nav-link {
-      color: white;
+      color: #333;
       text-decoration: none;
       font-weight: 400;
       transition: opacity 0.3s;
@@ -80,16 +99,23 @@ import { MatIconModule } from '@angular/material/icon';
     }
 
     .nav-link:hover {
-      opacity: 0.8;
+      opacity: 0.7;
     }
 
     .admin-link {
-      background: rgba(255, 255, 255, 0.2);
+      background: #9c27b0;
+      color: white !important;
       border-radius: 4px;
       padding: 8px 16px;
       display: flex;
       align-items: center;
       gap: 4px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .admin-link:hover {
+      background: #7b1fa2;
     }
 
     .admin-link mat-icon {
@@ -100,6 +126,7 @@ import { MatIconModule } from '@angular/material/icon';
 
     .menu-toggle {
       display: none;
+      color: #333;
     }
 
     @media (max-width: 768px) {
@@ -112,7 +139,7 @@ import { MatIconModule } from '@angular/material/icon';
         top: 64px;
         left: 0;
         right: 0;
-        background: #388e3c;
+        background: white;
         flex-direction: column;
         padding: 20px;
         gap: 16px;
@@ -133,7 +160,13 @@ import { MatIconModule } from '@angular/material/icon';
         width: 100%;
         text-align: center;
         padding: 12px;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        color: #333;
+      }
+
+      .admin-link {
+        width: 100%;
+        justify-content: center;
       }
     }
   `]
