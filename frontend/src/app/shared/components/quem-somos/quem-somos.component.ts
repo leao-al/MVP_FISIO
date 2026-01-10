@@ -11,14 +11,6 @@ import { ContentService } from '../../../core/services/content.service';
     <section class="quem-somos section">
       <div class="container">
         <div class="section-header">
-          <div class="section-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L15 5L12 8L9 5L12 2Z" fill="#2e7d32"/>
-              <path d="M15 5L18 8L15 11L12 8L15 5Z" fill="#388e3c"/>
-              <path d="M9 5L12 8L9 11L6 8L9 5Z" fill="#388e3c"/>
-              <path d="M12 8L15 11L12 14L9 11L12 8Z" fill="#4caf50"/>
-            </svg>
-          </div>
           <h2 class="section-title">Quem Somos</h2>
         </div>
         <div class="quem-somos-content">
@@ -88,11 +80,6 @@ import { ContentService } from '../../../core/services/content.service';
       margin-bottom: 3rem;
       position: relative;
       z-index: 1;
-    }
-
-    .section-icon {
-      display: inline-flex;
-      margin-bottom: 1rem;
     }
 
     .section-title {
